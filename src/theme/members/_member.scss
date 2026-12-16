@@ -1,14 +1,14 @@
 #app-mount {
-	.member_c8ffbb {
+	.member_86es0b {
 		background: transparent;
 		max-width: 100%;
 		margin-left: 0;
 		border-radius: 0;
-		&.selected__91a9d {
-			.childContainer__91a9d {
+		&.selected_J1Adu_ {
+			.childContainer_J1Adu_ {
 				background: transparent;
 			}
-			.username__5d473 {
+			.username_Iy0c7A {
 				text-shadow: 0 0 calc(var(--members-glow-intensity) * 10px) currentColor;
 				overflow: visible;
 				filter: none;
@@ -35,24 +35,24 @@
 					box-shadow: 0 0 calc(var(--members-glow-intensity) * 15px) currentColor;
 				}
 			}
-			.activityText__5d473 {
+			.activityText__emG3x {
 				color: #fff;
 				z-index: 1;
 			}
 		}
 	}
-	.childContainer__91a9d {
+	.childContainer_J1Adu_ {
 		padding: var(--space-xs) var(--space-md);
 	}
-	.layout__91a9d {
+	.layout_J1Adu_ {
 		overflow: visible;
 		position: initial;
-		.name__91a9d,
-		.content__91a9d,
-		.username__5d473 {
+		.name_J1Adu_,
+		.content_J1Adu_,
+		.username_Iy0c7A {
 			overflow: visible;
 		}
-		.avatar__91a9d {
+		.avatar_J1Adu_ {
 			z-index: 1;
 		}
 	}

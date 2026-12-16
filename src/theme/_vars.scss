@@ -1,5 +1,5 @@
 :root {
-	--softx-version: '2.0.0-alpha';
+	--softx-version: '2.0.1';
 
 	--transition: 0.15s ease;
 
@@ -51,7 +51,8 @@
 	--text-link: var(--accent) !important;
 	--font-primary: var(--font, 'Whitney');
 	--font-display: var(--font, 'Whitney');
-	--background-mentioned: var(--accent);
-	--background-message-hover: hsl(0 0% 100% / 0.02) !important;
+	--message-mentioned-background-default: hsl(from var(--accent) h s l / 0.1);
+	--message-mentioned-background-hover: hsl(from var(--accent) h s l / 0.15);
+	--message-background-hover: hsl(0 0% 100% / 0.02);
 	--guildbar-folder-size: var(--server-size);
 }

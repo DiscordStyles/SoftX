@@ -10,24 +10,24 @@
 }
 
 #app-mount {
-	.folderGroup__48112 {
+	.folderGroup_RTMSuZ {
 		--server-folder-offset: 6px;
 
-		ul.stack_dbd263[role='group'] {
+		ul.stack_TWWX0S[role='group'] {
 			height: auto !important;
 			overflow: visible !important;
-			.listItem__650eb {
+			.listItem_rwEpIL {
 				--server-folder-offset: 0px;
 			}
 		}
 	}
 
-	.scroller_ef3116 > div[style]:not([class]) {
+	.scroller_5dqHTG > div[style]:not([class]) {
 		margin-bottom: var(--server-spacing);
 	}
 
 	// Container
-	.listItem__650eb {
+	.listItem_rwEpIL {
 		width: 100%;
 		margin-bottom: var(--server-spacing);
 		[class*='pill'] {
@@ -41,7 +41,7 @@
 			height: var(--__ring-size);
 			overflow: visible;
 			margin-left: -2px;
-			.item__58105 {
+			.item__o8_Xq {
 				height: 100% !important;
 				width: 100%;
 				margin: 0;
@@ -90,8 +90,8 @@
 	}
 
 	// Active state
-	.blobContainer_e5445c,
-	.listItemWrapper__91816 {
+	.blobContainer_IaPwK5,
+	.listItemWrapper_tQErD4 {
 		transition: var(--transition, 0.15s ease);
 		transition-property: transform;
 		&:active {
@@ -99,13 +99,8 @@
 		}
 	}
 
-	.svg_cc5dd2 foreignObject {
+	.svg_hqZPsU foreignObject {
 		border-radius: 50%;
 		mask: none !important;
 	}
-}
-
-// Hide Broken Discoverable Servers Ring
-.pill__5bc7e {
-	display: none;
 }
