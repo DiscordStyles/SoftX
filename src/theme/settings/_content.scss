@@ -65,4 +65,26 @@
 	.header_6zZYhF {
 		background: transparent;
 	}
+
+	// Settings V2 content
+	.content_3Rvb29,
+	.contentHeader_3Rvb29 {
+		background: transparent;
+	}
+
+	.contentHeader_3Rvb29 {
+		border-bottom: 1px solid var(--bg-border);
+
+		button {
+			color: var(--accent) !important;
+
+			svg {
+				color: inherit !important;
+			}
+
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.1) !important;
+			}
+		}
+	}
 }

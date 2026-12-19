@@ -1,4 +1,5 @@
 #app-mount {
+	// Classic settings layer (used by guild settings / legacy layout)
 	.layer_Fd0FEH:not(.baseLayer_Fd0FEH) {
 		background: var(--bg-primary);
 		backdrop-filter: blur(var(--backdrop-blur));
@@ -42,5 +43,31 @@
 				background: hsl(from var(--accent) h s l / 0.2) !important;
 			}
 		}
+	}
+
+	// Settings V2 modal shell (user settings)
+	.outerContainer__F9ieB:has(.container_NdjzJd) {
+		.modal__F9ieB {
+			max-width: var(--settings-max-width);
+			max-height: var(--settings-max-height);
+			width: 90vw;
+			height: 90vh;
+			background: var(--bg-primary);
+			border: 1px solid var(--bg-border);
+			border-radius: 6px;
+			box-shadow: var(--shadow-lg);
+		}
+
+		.modalContent__F9ieB {
+			border-top: none;
+		}
+
+		.modalContentInner__F9ieB {
+			background: transparent;
+		}
+	}
+
+	.container_NdjzJd {
+		background: transparent;
 	}
 }

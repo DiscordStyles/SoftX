@@ -57,8 +57,9 @@
 	--guildbar-folder-size: var(--server-size);
 
 	// Settings
-	--settings-max-width: 960px;
-	--settings-max-height: 720px;
-	--settings-content-width: 740px;
-	--backdrop-blur: var(--foreground-blur);
+	--settings-sidebar-width: 300px;
+	--settings-content-width: 900px;
+	--settings-max-height: 800px;
+	--settings-max-width: calc(var(--settings-sidebar-width) + var(--settings-content-width));
+	--backdrop-blur: 10px;
 }

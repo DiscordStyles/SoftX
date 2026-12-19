@@ -79,22 +79,13 @@
 		}
 	}
 
-	// Bottom-left account panel mic / game activity / deafen toggle buttons
+	// Bottom-left account panel mic / deafen toggle buttons (and their chevrons)
 	.button_Y-8oZW {
 		color: var(--accent) !important;
 		background: transparent !important;
 		border-color: transparent !important;
 		svg { color: inherit !important; }
-		&:hover {
-			background: hsl(from var(--accent) h s l / 0.05) !important;
-		}
-		// Toggled (muted / deafened): dull green background, accent icon/text
-		&.redGlow_Y-8oZW {
-			background: hsl(from var(--accent) h s l / 0.2) !important;
-			&:hover {
-				background: hsl(from var(--accent) h s l / 0.3) !important;
-			}
-		}
+
 		// Untoggled (unmuted / undeafened): transparent background, accent icon/text
 		&.enabled_Y-8oZW {
 			background: transparent !important;
@@ -102,6 +93,16 @@
 				background: hsl(from var(--accent) h s l / 0.05) !important;
 			}
 		}
+
+		// Toggled (muted / deafened): dull green background, accent icon/text
+		&.redGlow_Y-8oZW,
+		&.enabled_Y-8oZW.redGlow_Y-8oZW {
+			background: hsl(from var(--accent) h s l / 0.2) !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.3) !important;
+			}
+		}
+
 		&.disabled_Y-8oZW {
 			opacity: 0.4 !important;
 			pointer-events: none !important;
