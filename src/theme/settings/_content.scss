@@ -1,0 +1,68 @@
+#app-mount {
+	.standardSidebarView_jnk11m .contentRegion_jnk11m {
+		background: transparent;
+
+		> .customColumn_jnk11m {
+			padding-right: 0;
+		}
+	}
+
+	.contentRegion_jnk11m {
+		background: transparent;
+	}
+
+	.contentRegionScroller_jnk11m {
+		background: transparent;
+		width: calc(90vw - 302px);
+		max-height: var(--settings-max-height);
+		max-width: var(--settings-content-width);
+		height: 90vh;
+	}
+
+	.contentColumnDefault_jnk11m {
+		max-width: unset;
+		width: 100%;
+		padding: 32px;
+		z-index: 1;
+	}
+
+	.customColumn_jnk11m,
+	.contentColumn_jnk11m {
+		width: calc(90vw - 300px);
+		max-width: var(--settings-content-width);
+		padding-right: 32px;
+	}
+
+	.contentColumn_jnk11m > .customColumn_jnk11m {
+		padding-right: 0;
+	}
+
+	.customScroller_jnk11m > div {
+		max-width: var(--settings-content-width);
+		padding: 32px;
+	}
+
+	.customContainer_jnk11m {
+		position: static;
+	}
+
+	.customScroller_jnk11m {
+		width: 100%;
+		max-height: var(--settings-max-height);
+		max-width: var(--settings-content-width);
+	}
+
+	// Fixing the roles tab.
+	.contentColumnMinimal_jnk11m {
+		padding-right: 0 !important;
+
+		.customColumn_jnk11m {
+			width: 100%;
+			max-width: 100%;
+		}
+	}
+
+	.header_6zZYhF {
+		background: transparent;
+	}
+}

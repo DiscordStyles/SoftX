@@ -25,4 +25,86 @@
 	.container_g6VwXp {
 		padding: var(--space-md);
 	}
+
+	// Voice panel toggle buttons (mic, game activity, deafen, stream, camera, soundboard)
+	// Mimic the VC user-count pill: accent icon/text in both states; untoggled background
+	// transparent; toggled background uses the dull green accent tint.
+	.button_9U6LUN {
+		// Inactive state: accent icon/text, transparent background
+		.buttonColor_9U6LUN,
+		&.buttonColor_9U6LUN {
+			background: transparent !important;
+			border-color: transparent !important;
+			color: var(--accent) !important;
+			svg { color: inherit !important; }
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.05) !important;
+				color: var(--accent) !important;
+			}
+		}
+		// Active/toggled state: dull green background, accent icon/text
+		.buttonActive_9U6LUN,
+		&.buttonActive_9U6LUN {
+			.buttonColor_9U6LUN,
+			&.buttonColor_9U6LUN {
+				background: hsl(from var(--accent) h s l / 0.2) !important;
+				border-color: hsl(from var(--accent) h s l / 0.2) !important;
+				color: var(--accent) !important;
+				svg { color: inherit !important; }
+				&:hover {
+					background: hsl(from var(--accent) h s l / 0.3) !important;
+				}
+				&:active {
+					background: hsl(from var(--accent) h s l / 0.35) !important;
+				}
+			}
+		}
+		// Soundboard active state
+		.greyButtonActive_9U6LUN {
+			background: var(--bg-secondary) !important;
+			color: var(--fg-primary) !important;
+			svg { color: inherit !important; }
+		}
+		// Disabled / faux-disabled: preserve disabled behavior
+		.disabled_9U6LUN,
+		.fauxDisabled_9U6LUN,
+		.buttonColor_9U6LUN.fauxDisabled_9U6LUN,
+		.buttonColor_9U6LUN:disabled,
+		&.buttonColor_9U6LUN.fauxDisabled_9U6LUN,
+		&.buttonColor_9U6LUN:disabled {
+			opacity: 0.4 !important;
+			color: var(--fg-secondary) !important;
+			pointer-events: none !important;
+			svg { color: inherit !important; }
+		}
+	}
+
+	// Bottom-left account panel mic / game activity / deafen toggle buttons
+	.button_Y-8oZW {
+		color: var(--accent) !important;
+		background: transparent !important;
+		border-color: transparent !important;
+		svg { color: inherit !important; }
+		&:hover {
+			background: hsl(from var(--accent) h s l / 0.05) !important;
+		}
+		// Toggled (muted / deafened): dull green background, accent icon/text
+		&.redGlow_Y-8oZW {
+			background: hsl(from var(--accent) h s l / 0.2) !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.3) !important;
+			}
+		}
+		// Untoggled (unmuted / undeafened): transparent background, accent icon/text
+		&.enabled_Y-8oZW {
+			background: transparent !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.05) !important;
+			}
+		}
+		&.disabled_Y-8oZW {
+			opacity: 0.4 !important;
+			pointer-events: none !important;
+		}
+	}
 }

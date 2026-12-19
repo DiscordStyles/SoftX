@@ -1,0 +1,46 @@
+#app-mount {
+	.layer_Fd0FEH:not(.baseLayer_Fd0FEH) {
+		background: var(--bg-primary);
+		backdrop-filter: blur(var(--backdrop-blur));
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		z-index: 1;
+
+		.standardSidebarView_jnk11m {
+			max-width: var(--settings-max-width);
+			max-height: var(--settings-max-height);
+			width: 90vw;
+			height: 90vh;
+			position: unset !important;
+			background: var(--bg-primary);
+			border: 1px solid var(--bg-border);
+			border-radius: 6px;
+		}
+
+		.toolsContainer_jnk11m,
+		.tools_jnk11m {
+			width: 100%;
+			height: 100%;
+		}
+
+		// Keep the close button functional (click-outside / ESC) but theme it.
+		.closeButton_e76OBR {
+			color: var(--accent) !important;
+			border-color: var(--accent) !important;
+			background: transparent !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.1) !important;
+				color: var(--accent) !important;
+			}
+			&:active {
+				background: hsl(from var(--accent) h s l / 0.2) !important;
+			}
+		}
+	}
+}
