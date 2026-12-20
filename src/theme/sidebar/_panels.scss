@@ -82,14 +82,16 @@
 	// Bottom-left account panel mic / game activity / deafen toggle buttons.
 	// Mic/deafen are wrapped in .audioButtonParent_gKpIZP, and Discord's own game
 	// activity button lives in .panelButtonContainer_IZv9tE.
-	// The game activity button visible next to mic/deafen is actually injected as
-	// the first child of .buttons_g6VwXp by Vencord's GameActivityToggle plugin; its
-	// icon SVG contains #gameActivityMask. Target that specifically so the settings
-	// gear (which also uses .button_Y-8oZW and sits directly in .buttons_g6VwXp) is
-	// left untouched and keeps its default color.
+	// The game activity button shown next to mic/deafen is actually injected into
+	// .buttons_g6VwXp by Vencord's GameActivityToggle plugin (rendered with
+	// Discord's PanelButton). Its button has role="switch" and its SVG always
+	// contains the controller path starting "M3.06 20.4" (the #gameActivityMask
+	// element only exists in the disabled state, so it can't be used as the hook).
+	// Target that button specifically so the settings gear (which also uses
+	// .button_Y-8oZW and sits directly in .buttons_g6VwXp) keeps its default color.
 	.audioButtonParent_gKpIZP .button_Y-8oZW,
 	.panelButtonContainer_IZv9tE .button_Y-8oZW,
-	.buttons_g6VwXp .button_Y-8oZW:has(#gameActivityMask) {
+	.buttons_g6VwXp .button_Y-8oZW:is([role="switch"], :has(svg path[d^="M3.06 20.4"])) {
 		color: var(--accent) !important;
 		background: transparent !important;
 		border-color: transparent !important;
@@ -136,6 +138,26 @@
 		// Game activity "toggled" (active) state uses a green icon class instead of
 		// redGlow, so give it the same dull green pill background as muted/deafened.
 		&:has(.activeControllerIcon_IZv9tE) {
+			background: hsl(from var(--accent) h s l / 0.2) !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.3) !important;
+			}
+		}
+	}
+
+	// Vencord's GameActivityToggle marks the *disabled* state with redGlow (to show
+	// a slashed icon) and leaves the active state without it. Invert the state
+	// mapping for this button so the active toggle gets the dull green pill
+	// background like muted/deafened, while the disabled state stays transparent.
+	.buttons_g6VwXp .button_Y-8oZW:is([role="switch"], :has(svg path[d^="M3.06 20.4"])) {
+		&.redGlow_Y-8oZW,
+		&.enabled_Y-8oZW.redGlow_Y-8oZW {
+			background: transparent !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.05) !important;
+			}
+		}
+		&.enabled_Y-8oZW:not(.redGlow_Y-8oZW) {
 			background: hsl(from var(--accent) h s l / 0.2) !important;
 			&:hover {
 				background: hsl(from var(--accent) h s l / 0.3) !important;
