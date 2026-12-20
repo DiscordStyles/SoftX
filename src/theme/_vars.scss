@@ -61,5 +61,6 @@
 	--settings-content-width: 900px;
 	--settings-max-height: 800px;
 	--settings-max-width: calc(var(--settings-sidebar-width) + var(--settings-content-width));
+	--settings-background: hsl(0 0% 10%);
 	--backdrop-blur: 10px;
 }

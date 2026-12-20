@@ -19,7 +19,7 @@
 			width: 90vw;
 			height: 90vh;
 			position: unset !important;
-			background: var(--bg-primary);
+			background: var(--settings-background);
 			border: 1px solid var(--bg-border);
 			border-radius: 6px;
 		}
@@ -52,7 +52,7 @@
 			max-height: var(--settings-max-height);
 			width: 90vw;
 			height: 90vh;
-			background: var(--bg-primary);
+			background: var(--settings-background);
 			border: 1px solid var(--bg-border);
 			border-radius: 6px;
 			box-shadow: var(--shadow-lg);
