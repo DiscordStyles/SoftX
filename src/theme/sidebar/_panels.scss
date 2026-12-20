@@ -84,6 +84,16 @@
 		color: var(--accent) !important;
 		background: transparent !important;
 		border-color: transparent !important;
+		// Lottie icons color themselves via --__lottieIconColor (set inline by Discord).
+		// Inherit accent so untoggled Lottie icons (mic, deafen) match the accent.
+		--__lottieIconColor: var(--accent) !important;
+		// Force accent on all SVG fills/strokes inside the toggle (covers Lottie paths
+		// that don't carry fill-opacity, so --__lottieIconColor CSS won't reach them).
+		svg,
+		svg * {
+			fill: var(--accent) !important;
+			stroke: var(--accent) !important;
+		}
 		svg { color: inherit !important; }
 
 		// Untoggled (unmuted / undeafened): transparent background, accent icon/text
@@ -98,6 +108,10 @@
 		&.redGlow_Y-8oZW,
 		&.enabled_Y-8oZW.redGlow_Y-8oZW {
 			background: hsl(from var(--accent) h s l / 0.2) !important;
+			// Override Discord's inline red --__lottieIconColor on Lottie icons when muted/deafened.
+			[style*="--__lottieIconColor"] {
+				--__lottieIconColor: var(--accent) !important;
+			}
 			&:hover {
 				background: hsl(from var(--accent) h s l / 0.3) !important;
 			}
