@@ -80,12 +80,16 @@
 	}
 
 	// Bottom-left account panel mic / game activity / deafen toggle buttons.
-	// Scoped to the mic/deafen wrapper (.audioButtonParent_gKpIZP) and the game
-	// activity wrapper (.panelButtonContainer_IZv9tE) so the settings gear button
-	// (which also uses .button_Y-8oZW but sits directly inside .buttons_g6VwXp) is
+	// Mic/deafen are wrapped in .audioButtonParent_gKpIZP, and Discord's own game
+	// activity button lives in .panelButtonContainer_IZv9tE.
+	// The game activity button visible next to mic/deafen is actually injected as
+	// the first child of .buttons_g6VwXp by Vencord's GameActivityToggle plugin; its
+	// icon SVG contains #gameActivityMask. Target that specifically so the settings
+	// gear (which also uses .button_Y-8oZW and sits directly in .buttons_g6VwXp) is
 	// left untouched and keeps its default color.
 	.audioButtonParent_gKpIZP .button_Y-8oZW,
-	.panelButtonContainer_IZv9tE .button_Y-8oZW {
+	.panelButtonContainer_IZv9tE .button_Y-8oZW,
+	.buttons_g6VwXp .button_Y-8oZW:has(#gameActivityMask) {
 		color: var(--accent) !important;
 		background: transparent !important;
 		border-color: transparent !important;
@@ -94,8 +98,10 @@
 		--__lottieIconColor: var(--accent) !important;
 		// Force accent on all SVG fills/strokes inside the toggle (covers Lottie paths
 		// that don't carry fill-opacity, so --__lottieIconColor CSS won't reach them).
+		// Leave <mask> internals alone so the Vencord game-activity icon keeps its
+		// luminance-based slash cutout when disabled.
 		svg,
-		svg * {
+		svg *:not(mask, mask *) {
 			fill: var(--accent) !important;
 			stroke: var(--accent) !important;
 		}
