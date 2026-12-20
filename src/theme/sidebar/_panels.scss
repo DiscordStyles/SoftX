@@ -80,7 +80,9 @@
 	}
 
 	// Bottom-left account panel mic / deafen toggle buttons (and their chevrons)
-	.button_Y-8oZW {
+	// Scoped to .audioButtonParent_gKpIZP so the settings gear button (which also
+	// uses .button_Y-8oZW) is left untouched and keeps its default color.
+	.audioButtonParent_gKpIZP .button_Y-8oZW {
 		color: var(--accent) !important;
 		background: transparent !important;
 		border-color: transparent !important;
