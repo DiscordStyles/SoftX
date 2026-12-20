@@ -80,10 +80,12 @@
 	}
 
 	// Bottom-left account panel mic / game activity / deafen toggle buttons.
-	// Scoped to .buttons_g6VwXp so the settings gear button (which also uses
-	// .button_Y-8oZW but lives in .accountPopoutButtonWrapper_g6VwXp) is left
-	// untouched and keeps its default color.
-	.buttons_g6VwXp .button_Y-8oZW {
+	// Scoped to the mic/deafen wrapper (.audioButtonParent_gKpIZP) and the game
+	// activity wrapper (.panelButtonContainer_IZv9tE) so the settings gear button
+	// (which also uses .button_Y-8oZW but sits directly inside .buttons_g6VwXp) is
+	// left untouched and keeps its default color.
+	.audioButtonParent_gKpIZP .button_Y-8oZW,
+	.panelButtonContainer_IZv9tE .button_Y-8oZW {
 		color: var(--accent) !important;
 		background: transparent !important;
 		border-color: transparent !important;
@@ -123,6 +125,15 @@
 		&.disabled_Y-8oZW {
 			opacity: 0.4 !important;
 			pointer-events: none !important;
+		}
+
+		// Game activity "toggled" (active) state uses a green icon class instead of
+		// redGlow, so give it the same dull green pill background as muted/deafened.
+		&:has(.activeControllerIcon_IZv9tE) {
+			background: hsl(from var(--accent) h s l / 0.2) !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.3) !important;
+			}
 		}
 	}
 }
