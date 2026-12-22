@@ -1,9 +1,9 @@
 #app-mount {
-	.searchBar_e6b769 {
+	.searchBar_u88IQl {
 		height: var(--toolbar-height);
 		border-bottom: 1px solid var(--bg-border);
 		padding: 0;
-		.button__201d5 {
+		.button_9OQtot {
 			height: var(--toolbar-height);
 			border-radius: 0;
 			background: transparent;
@@ -11,24 +11,24 @@
 	}
 
 	// Friends, Nitro, Shop
-	.channel__972a0:not(.dm__972a0) {
+	.channel_zln_tS:not(.dm_zln_tS) {
 		max-width: unset;
 		margin: 0;
 		padding: 0;
 		border-radius: 0;
-		.link__972a0 {
+		.link_zln_tS {
 			padding: var(--space-md);
 		}
 	}
 
-	.privateChannelsHeaderContainer__99e7c {
+	.privateChannelsHeaderContainer_Bce46W {
 		padding: var(--space-md);
 		height: auto;
 	}
 
-	.interactive_bf202d {
+	.interactive_nl_k3a {
 		// Unread
-		&:not(.selected_bf202d) .layout__20a53.highlighted__20a53 {
+		&:not(.selected_nl_k3a) .layout_TBNqol.highlighted_TBNqol {
 			&::before {
 				content: '';
 				width: var(--channel-pill-width);
@@ -41,7 +41,7 @@
 					)
 					drop-shadow(0 0 calc(var(--channel-glow-intensity) * 2px) hsl(from var(--channel-unread-colour) h s l / 0.2));
 			}
-			.nameAndDecorators__20a53 {
+			.nameAndDecorators_TBNqol {
 				filter: drop-shadow(
 						0 0 calc(var(--channel-glow-intensity) * 5px) hsl(from var(--channel-unread-colour) h s l / 0.3)
 					)
@@ -49,7 +49,7 @@
 			}
 		}
 		// Selected
-		&.selected_bf202d {
+		&.selected_nl_k3a {
 			background: hsl(from var(--accent) h s l / 0.1);
 			&::before {
 				content: '';
@@ -62,29 +62,29 @@
 					hsl(from var(--accent) h s l / 0.2);
 			}
 
-			.nameAndDecorators__20a53,
-			.linkButtonIcon__972a0 {
+			.nameAndDecorators_TBNqol,
+			.linkButtonIcon_zln_tS {
 				color: hsl(from var(--accent) h s l);
 				filter: drop-shadow(0 0 calc(var(--channel-glow-intensity) * 5px) hsl(from var(--accent) h s l / 0.3))
 					drop-shadow(0 0 calc(var(--channel-glow-intensity) * 2px) hsl(from var(--accent) h s l / 0.2));
 			}
-			.text_c9d15c {
+			.subtext_zln_tS {
 				color: hsl(from var(--accent) h s l);
 				opacity: 0.85;
 			}
 		}
 	}
-	.dm__972a0 {
+	.dm_zln_tS {
 		margin: 0;
 		border-radius: 0;
 		padding: 0;
 	}
 
-	.link__972a0 {
+	.link_zln_tS {
 		padding: var(--space-xs) var(--space-md);
 
-		.subText__20a53,
-		.text_c9d15c {
+		.subText_TBNqol,
+		.subtext_zln_tS {
 			overflow: visible;
 		}
 	}

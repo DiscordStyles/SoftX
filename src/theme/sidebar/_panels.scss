@@ -1,5 +1,5 @@
 #app-mount {
-	.panels__5e434 {
+	.panels_pog62O {
 		bottom: 0;
 		left: 0;
 		border-radius: 0;
@@ -9,20 +9,140 @@
 		background: var(--bg-primary);
 	}
 
-	.activityPanel__5e434 {
+	.activityPanel_pog62O {
 		background: transparent;
 		border-bottom: 1px solid var(--bg-border);
 	}
 
 	// Connected voice
-	.container_e131a9 {
+	.container_9U6LUN {
 		padding: var(--space-md);
 		margin: 0;
 		border-color: var(--bg-border);
 	}
 
 	// User area
-	.container__37e49 {
+	.container_g6VwXp {
 		padding: var(--space-md);
+	}
+
+	// Voice panel toggle buttons (mic, game activity, deafen, stream, camera, soundboard)
+	// Mimic the VC user-count pill: accent icon/text in both states; untoggled background
+	// transparent; toggled background uses the dull green accent tint.
+	.button_9U6LUN {
+		// Inactive state: accent icon/text, transparent background
+		.buttonColor_9U6LUN,
+		&.buttonColor_9U6LUN {
+			background: transparent !important;
+			border-color: transparent !important;
+			color: var(--accent) !important;
+			svg { color: inherit !important; }
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.05) !important;
+				color: var(--accent) !important;
+			}
+		}
+		// Active/toggled state: dull green background, accent icon/text
+		.buttonActive_9U6LUN,
+		&.buttonActive_9U6LUN {
+			.buttonColor_9U6LUN,
+			&.buttonColor_9U6LUN {
+				background: hsl(from var(--accent) h s l / 0.2) !important;
+				border-color: hsl(from var(--accent) h s l / 0.2) !important;
+				color: var(--accent) !important;
+				svg { color: inherit !important; }
+				&:hover {
+					background: hsl(from var(--accent) h s l / 0.3) !important;
+				}
+				&:active {
+					background: hsl(from var(--accent) h s l / 0.35) !important;
+				}
+			}
+		}
+		// Soundboard active state
+		.greyButtonActive_9U6LUN {
+			background: var(--bg-secondary) !important;
+			color: var(--fg-primary) !important;
+			svg { color: inherit !important; }
+		}
+		// Disabled / faux-disabled: preserve disabled behavior
+		.disabled_9U6LUN,
+		.fauxDisabled_9U6LUN,
+		.buttonColor_9U6LUN.fauxDisabled_9U6LUN,
+		.buttonColor_9U6LUN:disabled,
+		&.buttonColor_9U6LUN.fauxDisabled_9U6LUN,
+		&.buttonColor_9U6LUN:disabled {
+			opacity: 0.4 !important;
+			color: var(--fg-secondary) !important;
+			pointer-events: none !important;
+			svg { color: inherit !important; }
+		}
+	}
+
+	// Bottom-left account panel mic / game activity / deafen toggle buttons.
+	// Mic/deafen are wrapped in .audioButtonParent_gKpIZP, and Discord's own game
+	// activity button lives in .panelButtonContainer_IZv9tE.
+	// The game activity button shown next to mic/deafen is actually injected into
+	// .buttons_g6VwXp by Vencord's GameActivityToggle plugin (rendered with
+	// Discord's PanelButton). Its button has role="switch" and its SVG always
+	// contains the controller path starting "M3.06 20.4" (the #gameActivityMask
+	// element only exists in the disabled state, so it can't be used as the hook).
+	// Target that button specifically so the settings gear (which also uses
+	// .button_Y-8oZW and sits directly in .buttons_g6VwXp) keeps its default color.
+	.audioButtonParent_gKpIZP .button_Y-8oZW,
+	.panelButtonContainer_IZv9tE .button_Y-8oZW,
+	.buttons_g6VwXp .button_Y-8oZW:is([role="switch"], :has(svg path[d^="M3.06 20.4"])) {
+		color: var(--accent) !important;
+		background: transparent !important;
+		border-color: transparent !important;
+		// Lottie icons color themselves via --__lottieIconColor (set inline by Discord).
+		// Inherit accent so untoggled Lottie icons (mic, deafen) match the accent.
+		--__lottieIconColor: var(--accent) !important;
+		// Force accent on all SVG fills/strokes inside the toggle (covers Lottie paths
+		// that don't carry fill-opacity, so --__lottieIconColor CSS won't reach them).
+		// Leave <mask> internals alone so the Vencord game-activity icon keeps its
+		// luminance-based slash cutout when disabled.
+		svg,
+		svg *:not(mask, mask *) {
+			fill: var(--accent) !important;
+			stroke: var(--accent) !important;
+		}
+		svg { color: inherit !important; }
+
+		// Untoggled (unmuted / undeafened): transparent background, accent icon/text
+		&.enabled_Y-8oZW {
+			background: transparent !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.05) !important;
+			}
+		}
+
+		// Toggled (muted / deafened / game activity off): dull green background,
+		// accent icon/text
+		&.redGlow_Y-8oZW,
+		&.enabled_Y-8oZW.redGlow_Y-8oZW {
+			background: hsl(from var(--accent) h s l / 0.2) !important;
+			// Override Discord's inline red --__lottieIconColor on Lottie icons when muted/deafened.
+			[style*="--__lottieIconColor"] {
+				--__lottieIconColor: var(--accent) !important;
+			}
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.3) !important;
+			}
+		}
+
+		&.disabled_Y-8oZW {
+			opacity: 0.4 !important;
+			pointer-events: none !important;
+		}
+
+		// Game activity "toggled" (active) state uses a green icon class instead of
+		// redGlow, so give it the same dull green pill background as muted/deafened.
+		&:has(.activeControllerIcon_IZv9tE) {
+			background: hsl(from var(--accent) h s l / 0.2) !important;
+			&:hover {
+				background: hsl(from var(--accent) h s l / 0.3) !important;
+			}
+		}
 	}
 }

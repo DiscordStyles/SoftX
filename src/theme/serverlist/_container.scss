@@ -1,24 +1,24 @@
 #app-mount {
-	.guilds__5e434 {
+	.guilds_pog62O {
 		background: var(--bg-primary);
 		border-right: 1px solid var(--bg-border);
 		margin-bottom: var(--custom-app-panels-height);
 	}
 
-	div.stack_dbd263:not([role='group']) {
+	div.stack_TWWX0S:not([role='group']) {
 		gap: 0 !important;
 	}
 
-	.guildSeparator__252b6 {
+	.guildSeparator_3WHVfy {
 		background: var(--bg-border);
 	}
 
-	.itemsContainer_ef3116 > div.stack_dbd263 {
+	.scroller_5dqHTG > div.stack_TWWX0S {
 		padding-top: var(--server-spacing, 16px);
 	}
 
-	.unreadMentionsIndicatorBottom_ef3116,
-	.unreadMentionsIndicatorTop_ef3116 {
+	.unreadMentionsIndicatorBottom_5dqHTG,
+	.unreadMentionsIndicatorTop_5dqHTG {
 		width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding) * 2);
 		padding: calc(var(--custom-guild-list-padding) / 2);
 	}
